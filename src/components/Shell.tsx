@@ -10,8 +10,11 @@ import {
   Bell,
   Search,
   Menu,
+  Moon,
+  Sun,
   X,
 } from "lucide-react";
+import useTheme from "../hooks/useTheme";
 
 const nav = [
   ["/", "Overview", LayoutDashboard],
@@ -27,6 +30,7 @@ type ShellProps = {
 export default function Shell({ children }: ShellProps) {
   const [open, setOpen] = useState(false);
   const loc = useLocation();
+  const { theme, toggleTheme } = useTheme();
   const title = nav.find((n) => n[0] === loc.pathname)?.[1] || "Settings";
 
   return (
@@ -92,6 +96,15 @@ export default function Shell({ children }: ShellProps) {
             <span className="searchtop">
               <Search size={16} /> Search anything...
             </span>
+            <button
+              className="theme-toggle"
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            >
+              {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
             <Bell size={19} />
             <b className="userdot">JD</b>
           </div>

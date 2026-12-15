@@ -13,8 +13,11 @@ import Stat from "./Stat";
 import Badge from "./Badge";
 import AppointmentTable from "./AppointmentTable";
 import { appointments, chart } from "../data";
+import useTheme from "../hooks/useTheme";
 
 export default function Dashboard() {
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
   return (
     <>
       <Heading
@@ -77,18 +80,25 @@ export default function Dashboard() {
                     <stop offset="100%" stopColor="#7969e8" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid stroke="#edf0f5" vertical={false} />
-                <XAxis dataKey="day" axisLine={false} tickLine={false} />
-                <Tooltip />
+                <CartesianGrid stroke={isDark ? "#2a3648" : "#edf0f5"} vertical={false} />
+                <XAxis dataKey="day" axisLine={false} tickLine={false} stroke={isDark ? "#8d9aaf" : "#98a2b3"} />
+                <Tooltip
+                  contentStyle={{
+                    background: isDark ? "#172233" : "#ffffff",
+                    border: `1px solid ${isDark ? "#344357" : "#edf0f5"}`,
+                    borderRadius: "8px",
+                    color: isDark ? "#e8edf5" : "#202939",
+                  }}
+                />
                 <Area
                   dataKey="patients"
-                  stroke="#7969e8"
+                  stroke="#8b82e8"
                   fill="url(#fill)"
                   strokeWidth={2.5}
                 />
                 <Area
                   dataKey="visits"
-                  stroke="#4e9bd8"
+                  stroke="#6fb2e8"
                   fill="none"
                   strokeWidth={2}
                 />

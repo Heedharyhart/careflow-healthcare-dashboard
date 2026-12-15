@@ -5,8 +5,10 @@ import Patients from "./components/Patients";
 import Appointments from "./components/Appointments";
 import Records from "./components/Records";
 import SettingsPage from "./components/SettingsPage";
+import useTheme from "./hooks/useTheme";
 
 export default function App() {
+  useTheme();
   return (
     <Shell>
       <Routes>
